@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100];
+    int i, len;
+    int lower = 0, upper = 0, digit = 0, special = 0;
+
+    printf("Enter a line of text: ");
+    gets(str);
+
+    len = strlen(str);
+
+    for (i = 0; i < len; i++)
+    {
+        if (str[i] >= 'a' && str[i] <= 'z')
+            lower++;
+
+        else if (str[i] >= 'A' && str[i] <= 'Z')
+            upper++;
+
+        else if (str[i] >= '0' && str[i] <= '9')
+            digit++;
+
+        else if (str[i] != ' ')
+            special++;
+    }
+
+    printf("\nLowercase letters = %d", lower);
+    printf("\nUppercase letters = %d", upper);
+    printf("\nDigits = %d", digit);
+    printf("\nSpecial symbols = %d", special);
+
+    return 0;
+}
